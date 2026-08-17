@@ -1,0 +1,13 @@
+eureka:
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://${server.eureka-username}:${server.eureka-password}@${server.eureka-instance-name}:8762/eureka/
+    healthcheck:
+      enabled: true
+  instance:
+    hostname: ${server.ms-2-instance-name}
+    health-check-url-path: /actuator/health
+    status-page-url-path: /actuator/info
